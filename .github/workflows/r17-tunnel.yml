@@ -1,0 +1,84 @@
+name: r17-tunnel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  tunnel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Start redirect server and cloudflared quick tunnel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          mkdir -p /tmp/r17
+          echo 'IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJUaW55IEhUVFAgc2VydmVyIGZvciBvcmFjbGUgU1NSRiB0ZXN0czogL29rLCAvZWNobywgL3JlZGlyP3RvPSwgL3JlZGlyMzAxP3RvPSwgL3Nsb3c/bXM9IiIiCmltcG9ydCBzeXMsIGpzb24sIHRpbWUsIHVybGxpYi5wYXJzZQpmcm9tIGh0dHAuc2VydmVyIGltcG9ydCBCYXNlSFRUUFJlcXVlc3RIYW5kbGVyLCBUaHJlYWRpbmdIVFRQU2VydmVyCgpjbGFzcyBIKEJhc2VIVFRQUmVxdWVzdEhhbmRsZXIpOgogICAgcHJvdG9jb2xfdmVyc2lvbiA9ICdIVFRQLzEuMScKICAgIGRlZiBsb2dfbWVzc2FnZShzZWxmLCBmbXQsICphcmdzKToKICAgICAgICBzeXMuc3RkZXJyLndyaXRlKCdbc3J2XSAnICsgKGZtdCAlIGFyZ3MpICsgJ1xuJyk7IHN5cy5zdGRlcnIuZmx1c2goKQogICAgZGVmIF9zZW5kKHNlbGYsIGNvZGUsIGJvZHk9YicnLCBjdHlwZT0nYXBwbGljYXRpb24vanNvbicsIGhlYWRlcnM9Tm9uZSk6CiAgICAgICAgc2VsZi5zZW5kX3Jlc3BvbnNlKGNvZGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1UeXBlJywgY3R5cGUpCiAgICAgICAgc2VsZi5zZW5kX2hlYWRlcignQ29udGVudC1MZW5ndGgnLCBzdHIobGVuKGJvZHkpKSkKICAgICAgICBzZWxmLnNlbmRfaGVhZGVyKCdDYWNoZS1Db250cm9sJywgJ25vLXN0b3JlJykKICAgICAgICBmb3IgaywgdiBpbiAoaGVhZGVycyBvciB7fSkuaXRlbXMoKTogc2VsZi5zZW5kX2hlYWRlcihrLCB2KQogICAgICAgIHNlbGYuZW5kX2hlYWRlcnMoKQogICAgICAgIGlmIGJvZHk6IHNlbGYud2ZpbGUud3JpdGUoYm9keSkKICAgIGRlZiBkb19HRVQoc2VsZik6CiAgICAgICAgdSA9IHVybGxpYi5wYXJzZS51cmxwYXJzZShzZWxmLnBhdGgpCiAgICAgICAgcXMgPSB1cmxsaWIucGFyc2UucGFyc2VfcXModS5xdWVyeSkKICAgICAgICBpZiB1LnBhdGggPT0gJy9vaycgb3IgdS5wYXRoID09ICcvJzoKICAgICAgICAgICAgc2VsZi5fc2VuZCgyMDAsIGpzb24uZHVtcHMoeydyMTcnOiAnb2snLCAncGF0aCc6IHUucGF0aCwgJ3RzJzogaW50KHRpbWUudGltZSgpKX0pLmVuY29kZSgpKQogICAgICAgIGVsaWYgdS5wYXRoID09ICcvZWNobyc6CiAgICAgICAgICAgIGQgPSB7J3BhdGgnOiBzZWxmLnBhdGgsICdoZWFkZXJzJzogZGljdChzZWxmLmhlYWRlcnMpfQogICAgICAgICAgICBzZWxmLl9zZW5kKDIwMCwganNvbi5kdW1wcyhkKS5lbmNvZGUoKSkKICAgICAgICBlbGlmIHUucGF0aCBpbiAoJy9yZWRpcicsICcvcmVkaXIzMDEnLCAnL3JlZGlyMzAyJywgJy9yZWRpcjMwNycsICcvcmVkaXIzMDgnKToKICAgICAgICAgICAgdG8gPSBxcy5nZXQoJ3RvJywgWycnXSlbMF0KICAgICAgICAgICAgY29kZSA9IHsnL3JlZGlyJzogMzAyLCAnL3JlZGlyMzAxJzogMzAxLCAnL3JlZGlyMzAyJzogMzAyLCAnL3JlZGlyMzA3JzogMzA3LCAnL3JlZGlyMzA4JzogMzA4fVt1LnBhdGhdCiAgICAgICAgICAgIGlmIG5vdCB0bzogcmV0dXJuIHNlbGYuX3NlbmQoNDAwLCBiJ3siZXJyIjoibWlzc2luZyB0byJ9JykKICAgICAgICAgICAgc2VsZi5fc2VuZChjb2RlLCBiJycsIGhlYWRlcnM9eydMb2NhdGlvbic6IHRvfSkKICAgICAgICBlbGlmIHUucGF0aCA9PSAnL3Nsb3cnOgogICAgICAgICAgICBtcyA9IGludChxcy5nZXQoJ21zJywgWycyMDAwJ10pWzBdKTsgdGltZS5zbGVlcChtcy8xMDAwLjApCiAgICAgICAgICAgIHNlbGYuX3NlbmQoMjAwLCBqc29uLmR1bXBzKHsnc2xlcHQnOiBtc30pLmVuY29kZSgpKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIHNlbGYuX3NlbmQoNDA0LCBqc29uLmR1bXBzKHsnbm90Zm91bmQnOiBzZWxmLnBhdGh9KS5lbmNvZGUoKSkKICAgIGRvX1BPU1QgPSBkb19HRVQKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBwb3J0ID0gaW50KHN5cy5hcmd2WzFdKSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlIDE4MDgwCiAgICBUaHJlYWRpbmdIVFRQU2VydmVyKCgnMTI3LjAuMC4xJywgcG9ydCksIEgpLnNlcnZlX2ZvcmV2ZXIoKQo=' | base64 -d > /tmp/r17/redir_server.py
+          nohup python3 /tmp/r17/redir_server.py 18080 > /tmp/r17/server.log 2>&1 &
+          echo "redir_server pid $!"
+          sleep 1
+          echo "local_check: $(curl -s -m 5 http://127.0.0.1:18080/ok || true)"
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/r17/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x /tmp/r17/cloudflared
+          /tmp/r17/cloudflared --version
+          nohup /tmp/r17/cloudflared tunnel --url http://127.0.0.1:18080 --protocol http2 --no-autoupdate --metrics 127.0.0.1:0 > /tmp/r17/cf.log 2>&1 &
+          echo "cloudflared pid $!"
+          URL=""
+          for i in $(seq 1 60); do
+            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/r17/cf.log | head -1 || true)
+            [ -n "$URL" ] && break
+            sleep 2
+          done
+          if [ -z "$URL" ]; then
+            echo "NO_TUNNEL_URL"
+            tail -60 /tmp/r17/cf.log
+            exit 1
+          fi
+          echo "TUNNEL_URL=$URL"
+          echo "TUNNEL_HOST=${URL#https://}"
+          python3 - "$URL" <<'PYEOF'
+          import base64, json, os, sys, urllib.request
+          url = sys.argv[1]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tok = os.environ["GH_TOKEN"]
+          body = json.dumps({
+              "message": "publish tunnel url",
+              "content": base64.b64encode((url + "\n").encode()).decode(),
+              "branch": "main",
+          }).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/repos/" + repo + "/contents/tunnel_url.txt",
+              data=body, method="PUT",
+              headers={"Authorization": "Bearer " + tok,
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("publish_url_status", r.status)
+          PYEOF
+          OK=0
+          for i in $(seq 1 40); do
+            code=$(curl -s -m 10 -o /tmp/r17/ok.out -w '%{http_code}' "$URL/ok" || true)
+            echo "edge_probe $i code=$code body=$(head -c 120 /tmp/r17/ok.out 2>/dev/null || true)"
+            if [ "$code" = "200" ]; then OK=1; break; fi
+            sleep 3
+          done
+          echo "=== cloudflared log tail ==="
+          tail -30 /tmp/r17/cf.log
+          echo "=== server log tail ==="
+          tail -5 /tmp/r17/server.log
+          echo "=== keepalive start $(date -u +%FT%TZ) local_ok=$OK ==="
+          i=0
+          while [ $i -lt 84 ]; do
+            sleep 180
+            i=$((i+1))
+            code=$(curl -s -m 8 -o /dev/null -w '%{http_code}' "$URL/ok" || true)
+            echo "heartbeat $i/84 $(date -u +%FT%TZ) code=$code"
+          done
+          echo "=== keepalive end $(date -u +%FT%TZ) ==="
+
